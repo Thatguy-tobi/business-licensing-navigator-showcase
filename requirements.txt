@@ -1,0 +1,23 @@
+requests==2.34.2
+beautifulsoup4==4.15.0
+pypdf==6.21.2
+pyyaml==6.0.3
+python-dotenv==1.2.4
+anthropic==0.125.0
+pydantic==2.14.1
+typing_extensions==4.16.0
+neo4j==6.4.1
+certifi==2026.10.19
+boto3==1.43.118
+strands-agents[anthropic]==1.62.0
+voyageai==0.5.0
+rapidocr-onnxruntime==1.4.4
+pdfplumber==0.11.7
+cryptography==50.0.2
+reportlab==4.4.10
+pytest==9.1.1
+ruff==0.17.2
+# web server for the front end (server/)
+fastapi==0.162.0
+uvicorn[standard]==0.54.0
+httpx==0.28.1

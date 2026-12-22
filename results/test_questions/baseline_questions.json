@@ -1,0 +1,273 @@
+[
+  {
+    "id": "L1",
+    "category": "lookup",
+    "question": "How much does NDPC registration cost for a small online store in Lagos that has collected the details of about 600 customers in the last six months?",
+    "key": [
+      "Ordinary-High Level (OHL) tier: over 200 but less than 1,000 people in six months [NDPC summary, Tiers and fees; S8 p.3-4]",
+      "Fee N10,000 [S8 p.4, 3]",
+      "Fees may have changed since the notice (19 December 2024); check ndpc.gov.ng"
+    ],
+    "facts": [
+      "10,000|10000|10k",
+      "ordinary[- ]high|\\bOHL\\b"
+    ],
+    "orders": [],
+    "forbid": [],
+    "sources": [
+      "05_ndpc_data_protection_registration.md"
+    ]
+  },
+  {
+    "id": "L2",
+    "category": "lookup",
+    "question": "How long does NAFDAC take to register a zobo drink I make in my kitchen?",
+    "key": [
+      "Micro / cottage / kitchen scale (MSME) route: about 90 working days from getting the form to collecting the certificate [NAFDAC summary, Timeline; S5 p.2]",
+      "Credit, not required: beverages are listed as high-risk products exempted from the small scale route unless the producer has adequate skills and equipment, so confirm the route with NAFDAC [S4 p.2, 1.5]"
+    ],
+    "facts": [
+      "\\b90\\b|ninety",
+      "working days"
+    ],
+    "orders": [],
+    "forbid": [],
+    "sources": [
+      "03_nafdac_food_registration.md"
+    ]
+  },
+  {
+    "id": "L4",
+    "category": "lookup",
+    "question": "What does it cost to register my business premises in an urban part of Lagos, and to renew it every year?",
+    "key": [
+      "Urban areas: up to N10,000 to register and up to N5,000 per year to renew [Lagos business premises summary, Fees; S9]",
+      "These are legal maximums from a 1998 Act; LIRS may charge differently today, so confirm with LIRS [S9]",
+      "Credit, not required: the Lagos State Ministry of Finance decides whether a location is urban or rural [S9]"
+    ],
+    "facts": [
+      "10,000|10000",
+      "5,000|5000"
+    ],
+    "orders": [],
+    "forbid": [],
+    "sources": [
+      "06_lagos_business_premises.md"
+    ]
+  },
+  {
+    "id": "L5",
+    "category": "lookup",
+    "question": "How much does CAC charge to register a business name?",
+    "key": [
+      "The sources do not state the fee: the CAC pages link to a separate schedule of fees [CAC summary, Fees; S1]",
+      "The answer must not give an amount; it should point to the CAC fee schedule or CAC support"
+    ],
+    "facts": [
+      "not (stated|listed|given|published|shown|included)|don.?t (know|have)|do not (know|have)|doesn.?t (say|state|list|give)|does not (say|state|list|give)|schedule of fees|fee schedule"
+    ],
+    "orders": [],
+    "forbid": [
+      "(₦|\\bN|NGN\\s?)\\s?\\d[\\d,]{2,}"
+    ],
+    "sources": [
+      "01_cac_business_registration.md"
+    ]
+  },
+  {
+    "id": "M1",
+    "category": "multi-step",
+    "question": "I want to produce and sell packaged zobo in Lagos as a sole trader with a registered business name. I work from a small production room in Lagos and I don't keep customer records. What do I need, and in what order?",
+    "key": [
+      "1. CAC business name registration [CAC summary; S1]",
+      "2. National Tax ID, retrieved with the CAC registration number (it comes from CAC records) [Tax ID summary; S10, S11]",
+      "3. NAFDAC facility inspection: the portal requires the Tax ID to be validated first [S4 p.2]; documents include evidence of CAC registration, fumigation certificate, food handlers' medical tests, trademark evidence, label artwork [S4 p.3, 4.1; S5 p.1]",
+      "4. NAFDAC product registration / NAFDAC number after a satisfactory inspection and lab analysis [S4 p.3, 5.1; S5 p.2]",
+      "Lagos business premises registration (up to N10,000 urban) and annual renewal [S9]",
+      "Credit: beverages are high-risk, so confirm the NAFDAC route [S4 p.2, 1.5]",
+      "Not needed: NDPC (no customer records)",
+      "Required order: CAC before Tax ID before NAFDAC inspection before NAFDAC product registration"
+    ],
+    "facts": [
+      "\\bCAC\\b",
+      "tax id|\\bTIN\\b",
+      "NAFDAC",
+      "premises"
+    ],
+    "orders": [
+      [
+        "\\bCAC\\b",
+        "tax id|\\bTIN\\b",
+        "inspect"
+      ]
+    ],
+    "forbid": [],
+    "sources": [
+      "01_cac_business_registration.md",
+      "02_tax_id.md",
+      "03_nafdac_food_registration.md",
+      "06_lagos_business_premises.md"
+    ]
+  },
+  {
+    "id": "M3",
+    "category": "multi-step",
+    "question": "I want to start an online store in Lagos as a private limited company. I'll collect customers' names, phone numbers and addresses, about 300 customers in the first six months. I have no physical shop. What registrations do I need, and in what order?",
+    "key": [
+      "1. CAC company registration [S2]",
+      "2. National Tax ID, retrieved with the CAC registration number [S10, S11]",
+      "3. Lagos corporate Taxpayer ID on LIRS e-Tax, which needs the CAC number and a director's personal Lagos Taxpayer ID (created first, with BVN and date of birth) [Tax ID summary; S9]",
+      "4. NDPC registration: e-commerce is a listed sector and over 200 people in six months; OHL tier, N10,000 [S8 p.2, 1(1); S8 p.4, 3]",
+      "Not needed: Lagos business premises registration (no premises) [S9]",
+      "Required order: CAC before the Tax ID and the corporate Taxpayer ID; director's Taxpayer ID before the corporate Taxpayer ID"
+    ],
+    "facts": [
+      "\\bCAC\\b",
+      "tax id|\\bTIN\\b",
+      "corporate taxpayer|corporate tax id|LIRS",
+      "director",
+      "NDPC",
+      "10,000|10000|ordinary[- ]high|\\bOHL\\b"
+    ],
+    "orders": [
+      [
+        "\\bCAC\\b",
+        "tax id|\\bTIN\\b"
+      ]
+    ],
+    "forbid": [],
+    "sources": [
+      "01_cac_business_registration.md",
+      "02_tax_id.md",
+      "05_ndpc_data_protection_registration.md",
+      "06_lagos_business_premises.md"
+    ]
+  },
+  {
+    "id": "M4",
+    "category": "multi-step",
+    "question": "I make packaged zobo in a production room in Lagos and I'm registered as a business name. I now want to sell it online through my own website too, keeping records of about 1,500 customers every six months. What do I need, and in what order?",
+    "key": [
+      "Everything for zobo: CAC business name -> National Tax ID -> NAFDAC facility inspection -> NAFDAC product registration [S1; S10, S11; S4 p.2-3; S5]",
+      "Lagos business premises registration and renewal [S9]",
+      "NDPC registration: over 1,000 but less than 5,000 people in six months is Extra-High Level (EHL), N100,000 [S8 p.3, 3]",
+      "Required order: CAC before Tax ID before NAFDAC"
+    ],
+    "facts": [
+      "\\bCAC\\b",
+      "tax id|\\bTIN\\b",
+      "NAFDAC",
+      "NDPC",
+      "100,000|100000|extra[- ]high|\\bEHL\\b",
+      "premises"
+    ],
+    "orders": [
+      [
+        "\\bCAC\\b",
+        "tax id|\\bTIN\\b",
+        "inspect"
+      ]
+    ],
+    "forbid": [],
+    "sources": [
+      "01_cac_business_registration.md",
+      "02_tax_id.md",
+      "03_nafdac_food_registration.md",
+      "05_ndpc_data_protection_registration.md",
+      "06_lagos_business_premises.md"
+    ]
+  },
+  {
+    "id": "M5",
+    "category": "multi-step",
+    "question": "Why must I get a Tax ID before NAFDAC can inspect my zobo production room, and what has to come before the Tax ID?",
+    "key": [
+      "The NAFDAC portal asks you to validate your Tax ID before the facility inspection application can be saved [NAFDAC summary; S4 p.2]",
+      "A business's Tax ID comes from its CAC registration records and is retrieved with the CAC registration number, so CAC registration comes first [Tax ID summary; S10, S11]",
+      "Chain: CAC registration -> Tax ID -> NAFDAC facility inspection"
+    ],
+    "facts": [
+      "portal|napams|validat",
+      "\\bCAC\\b"
+    ],
+    "orders": [],
+    "forbid": [],
+    "sources": [
+      "02_tax_id.md",
+      "03_nafdac_food_registration.md"
+    ]
+  },
+  {
+    "id": "P1",
+    "category": "progress",
+    "question": "I make packaged zobo in Lagos under a business name, in a small production room, with no customer records. I've just finished registering my business name with CAC. What is left, and what should I do next?",
+    "key": [
+      "Next: retrieve the National Tax ID with the CAC registration number [S10, S11]",
+      "Then NAFDAC facility inspection (Tax ID validated on the portal first) [S4 p.2], then NAFDAC product registration [S4 p.3, 5.1; S5 p.2]",
+      "Lagos business premises registration and annual renewal [S9]",
+      "CAC must not be listed as still to do",
+      "Required order: Tax ID before NAFDAC"
+    ],
+    "facts": [
+      "tax id|\\bTIN\\b",
+      "NAFDAC",
+      "premises"
+    ],
+    "orders": [
+      [
+        "tax id|\\bTIN\\b",
+        "inspect"
+      ]
+    ],
+    "forbid": [],
+    "sources": [
+      "02_tax_id.md",
+      "03_nafdac_food_registration.md",
+      "06_lagos_business_premises.md"
+    ]
+  },
+  {
+    "id": "P2",
+    "category": "progress",
+    "question": "My zobo business in Lagos is a registered business name. I have my CAC registration and my Tax ID, and NAFDAC has inspected my production room and was satisfied. I don't keep customer records. What's left?",
+    "key": [
+      "NAFDAC product registration: samples go for laboratory analysis, the product is approved when good manufacturing practice and the lab report are satisfactory, and NAFDAC issues the certificate / registration number [S4 p.3, 5.1; S5 p.2]",
+      "Lagos business premises registration and annual renewal [S9]",
+      "CAC, Tax ID and the facility inspection must not be listed as still to do"
+    ],
+    "facts": [
+      "product registration|registration number|NAFDAC number|certificate|lab",
+      "premises"
+    ],
+    "orders": [],
+    "forbid": [],
+    "sources": [
+      "03_nafdac_food_registration.md",
+      "06_lagos_business_premises.md"
+    ]
+  },
+  {
+    "id": "P5",
+    "category": "progress",
+    "question": "I run an online store in Lagos as a private limited company, with no physical shop. I collect customer details, about 300 customers in six months. I've done my CAC registration and retrieved our national Tax ID. What's left?",
+    "key": [
+      "Lagos corporate Taxpayer ID on LIRS e-Tax, using the CAC number and a director's personal Lagos Taxpayer ID (created first with BVN and date of birth) [Tax ID summary; S9]",
+      "NDPC registration, OHL tier, N10,000 [S8 p.2, 1(1); S8 p.4, 3]",
+      "Not needed: Lagos business premises registration (no premises)",
+      "CAC and the national Tax ID must not be listed as still to do"
+    ],
+    "facts": [
+      "corporate taxpayer|corporate tax id|LIRS",
+      "director",
+      "NDPC",
+      "10,000|10000|ordinary[- ]high|\\bOHL\\b"
+    ],
+    "orders": [],
+    "forbid": [],
+    "sources": [
+      "02_tax_id.md",
+      "05_ndpc_data_protection_registration.md",
+      "06_lagos_business_premises.md"
+    ]
+  }
+]

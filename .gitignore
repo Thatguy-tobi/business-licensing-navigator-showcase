@@ -1,0 +1,24 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Secrets: Neo4j password, AWS settings, API keys, the form encryption key
+.env
+Neo4j-*.txt
+
+# Made while the app runs, or by the build scripts from the official sources
+local_data/
+knowledge/official_pages/*
+!knowledge/official_pages/S21.txt
+!knowledge/official_pages/S22.txt
+!knowledge/official_pages/raw/
+knowledge/official_pages/raw/*
+!knowledge/official_pages/raw/S21.pdf
+knowledge/search_index/
+
+# Front end build and packages
+frontend/node_modules/
+frontend/dist/

@@ -1,0 +1,335 @@
+# CAC business name registration: what the official form asks for.
+#
+# Every field cites the page of the official source it comes from:
+#   S21  CAC, "Application to register business name" (the form, May 2024)
+#   S22  CAC, "Company Registration Portal (CRP) user guide" (CRP 3.0)
+# A field that is not in these sources is not asked for (docs/plans/navigator-v2-prepare-the-filing.md).
+#
+# kind: text | date | email | phone | state | choice
+# store: false means the Navigator never stores it; the user types it into the portal themselves.
+# portal_step: where the field is typed on the portal (portal_steps below); null when the portal guide
+#   does not mention it.
+# pdf: where the value is written on the official form (knowledge/official_pages/raw/S21.pdf): the
+#   page, its box or boxes [x0, top, x1, bottom] in points from the top of the page (the form's table
+#   cells, as pdfplumber finds them), and the label printed to the left. A field with no pdf entry is
+#   not on the paper form. tests/test_filing_pdf.py checks every box against the form.
+
+id: cac_business_name
+title: CAC business name registration
+requirement_id: cac_business_name
+sources: [S21, S22]
+# The paper form the boxes below were measured on. If the snapshot changes, the filled PDF is refused
+# until the boxes are measured again.
+pdf_form: {source: S21, sha256: a1b0b7ea5db7db4062931f4e6cbfd2f36bb9279c5a0d40d757da3e0d6b548810}
+
+sections:
+  - id: business
+    title: The business
+    source: "[S21 p.1]"
+    fields:
+      - id: name_option_1
+        label: Proposed name, option 1
+        kind: text
+        required: true
+        source: "[S21 p.1]"
+        portal_step: name_reservation
+        pdf: {page: 1, boxes: [[234.1, 216.4, 561.7, 235.6]], label: "Option 1"}
+        note: The portal checks one name at a time; if it is taken, try option 2, then 3 [S22 p.3-4].
+      - id: name_option_2
+        label: Proposed name, option 2
+        kind: text
+        required: false
+        source: "[S21 p.1]"
+        portal_step: name_reservation
+        pdf: {page: 1, boxes: [[234.1, 235.6, 561.7, 254.9]], label: "Option 2"}
+      - id: name_option_3
+        label: Proposed name, option 3
+        kind: text
+        required: false
+        source: "[S21 p.1]"
+        portal_step: name_reservation
+        pdf: {page: 1, boxes: [[234.1, 254.9, 561.7, 274.2]], label: "Option 3"}
+      - id: commencement_date
+        label: Date of commencement of business
+        kind: date
+        required: true
+        source: "[S21 p.1] [S22 p.5]"
+        portal_step: business_information
+        pdf: {page: 1, boxes: [[234.1, 274.2, 561.7, 306.9]], label: "Date of commencement"}
+      - id: nature_of_business
+        label: General nature of business (a brief description of the business activities)
+        kind: text
+        required: true
+        source: "[S21 p.1]"
+        portal_step: name_reservation
+        pdf: {page: 1, boxes: [[234.1, 358.8, 561.7, 378.2], [234.1, 378.2, 561.7, 397.4], [234.1, 397.4, 561.7, 416.7], [234.1, 416.7, 561.7, 435.9]], label: "General Nature of Business"}
+        note: On the portal you choose a Nature of Business, then a Specific Nature of Business [S22 p.3].
+      - id: business_address
+        label: Address of principal place of business
+        kind: text
+        required: true
+        source: "[S21 p.1] [S22 p.5]"
+        portal_step: business_information
+        pdf: {page: 1, boxes: [[234.1, 474.6, 449.5, 500.8]], label: "Address"}
+        note: The form says the address must be easily traceable [S21 p.1].
+      - id: business_city
+        label: City/Town/Village
+        kind: text
+        required: true
+        source: "[S21 p.1]"
+        portal_step: business_information
+        pdf: {page: 1, boxes: [[234.1, 500.8, 449.5, 555.6]], label: "City/Town/Village"}
+      - id: business_lga
+        label: Local Government
+        kind: text
+        required: true
+        source: "[S21 p.1]"
+        portal_step: business_information
+        pdf: {page: 1, boxes: [[234.1, 555.6, 561.7, 581.9]], label: "Local Government"}
+      - id: business_state
+        label: State
+        kind: state
+        required: true
+        source: "[S21 p.1]"
+        portal_step: business_information
+        pdf: {page: 1, boxes: [[234.1, 581.9, 561.7, 608.1]], label: "State"}
+      - id: business_email
+        label: Business email address
+        kind: email
+        required: true
+        source: "[S22 p.5]"
+        portal_step: business_information
+
+  # The form's heading "Address of Branch (if any)" is printed as an image, so it is not in the text
+  # snapshot S21.txt; it is visible on page 1 of the PDF.
+  - id: branch
+    title: A branch (if any)
+    source: "[S21 p.1]"
+    fields:
+      - id: branch_address
+        label: Branch address
+        kind: text
+        required: false
+        source: "[S21 p.1]"
+        portal_step: null
+        note: Only if the business has a branch. The portal guide does not mention a branch address [S22].
+        pdf: {page: 1, boxes: [[234.1, 634.3, 561.7, 660.6]], label: "Address"}
+      - id: branch_city
+        label: Branch City/Town/Village
+        kind: text
+        required: false
+        source: "[S21 p.1]"
+        portal_step: null
+        pdf: {page: 1, boxes: [[234.1, 660.6, 561.7, 687.0]], label: "City/Town/Village"}
+      - id: branch_lga
+        label: Branch Local Government
+        kind: text
+        required: false
+        source: "[S21 p.1]"
+        portal_step: null
+        pdf: {page: 1, boxes: [[234.1, 687.0, 561.7, 713.3]], label: "Local Government"}
+      - id: branch_state
+        label: Branch State
+        kind: state
+        required: false
+        source: "[S21 p.1]"
+        portal_step: null
+        pdf: {page: 1, boxes: [[234.1, 713.3, 561.7, 739.6]], label: "State"}
+
+  - id: proprietor
+    title: The proprietor
+    source: "[S21 p.2]"
+    fields:
+      - id: surname
+        label: Surname
+        kind: text
+        required: true
+        source: "[S21 p.2]"
+        portal_step: proprietor_information
+        pdf: {page: 2, boxes: [[233.9, 70.2, 561.7, 96.6]], label: "Surname"}
+      - id: first_name
+        label: First name
+        kind: text
+        required: true
+        source: "[S21 p.2]"
+        portal_step: proprietor_information
+        pdf: {page: 2, boxes: [[233.9, 96.6, 561.7, 122.8]], label: "First name"}
+      - id: other_names
+        label: Other name(s)
+        kind: text
+        required: false
+        source: "[S21 p.2]"
+        portal_step: proprietor_information
+        pdf: {page: 2, boxes: [[233.9, 122.8, 561.7, 149.2]], label: "Other name(s)"}
+      - id: former_names
+        label: Former name(s)
+        kind: text
+        required: false
+        source: "[S21 p.2]"
+        portal_step: proprietor_information
+        pdf: {page: 2, boxes: [[233.9, 149.2, 561.7, 175.5]], label: "Former name(s)"}
+      - id: nationality
+        label: Nationality
+        kind: text
+        required: true
+        source: "[S21 p.2]"
+        portal_step: proprietor_information
+        pdf: {page: 2, boxes: [[233.9, 175.5, 561.7, 201.6]], label: "Nationality"}
+      - id: former_nationality
+        label: Former nationality
+        kind: text
+        required: false
+        source: "[S21 p.2]"
+        portal_step: proprietor_information
+        pdf: {page: 2, boxes: [[233.9, 201.6, 561.7, 227.9]], label: "Former nationality"}
+      - id: gender
+        label: Gender
+        kind: text
+        required: true
+        source: "[S21 p.2]"
+        portal_step: proprietor_information
+        pdf: {page: 2, boxes: [[233.9, 227.9, 561.7, 254.2]], label: "Gender"}
+      - id: date_of_birth
+        label: Date of birth
+        kind: date
+        required: true
+        source: "[S21 p.2]"
+        portal_step: proprietor_information
+        pdf: {page: 2, boxes: [[233.9, 254.2, 561.7, 280.5]], label: "Date of birth"}
+      - id: phone
+        label: Phone number
+        kind: phone
+        required: true
+        source: "[S21 p.2]"
+        portal_step: proprietor_information
+        pdf: {page: 2, boxes: [[233.9, 280.5, 375.3, 306.9]], label: "Phone number"}
+      - id: email
+        label: Email
+        kind: email
+        required: true
+        source: "[S21 p.2]"
+        portal_step: proprietor_information
+        pdf: {page: 2, boxes: [[233.9, 306.9, 375.3, 333.2]], label: "Email"}
+      - id: occupation
+        label: Occupation
+        kind: text
+        required: true
+        source: "[S21 p.2]"
+        portal_step: proprietor_information
+        pdf: {page: 2, boxes: [[233.9, 411.9, 375.3, 438.2]], label: "Occupation"}
+      - id: identity_type
+        label: Identity type
+        kind: choice
+        choices: [International Passport, Driver's licence, National Identity Card, Voter's Card]
+        required: true
+        source: "[S21 p.2]"
+        portal_step: proprietor_information
+        pdf: {page: 2, boxes: [[233.9, 385.6, 375.3, 411.9]], label: "Identity Type"}
+        note: The form lists these as recognised means of identification [S21 p.2].
+      - id: identity_number
+        label: Identity number
+        kind: text
+        required: true
+        store: false
+        source: "[S21 p.2]"
+        portal_step: proprietor_information
+      - id: nin
+        label: NIN
+        kind: text
+        required: true
+        store: false
+        source: "[S21 p.2]"
+        portal_step: proprietor_information
+      - id: proprietor_address
+        label: Proprietor's address
+        kind: text
+        required: true
+        source: "[S21 p.2]"
+        portal_step: proprietor_information
+        pdf: {page: 2, boxes: [[233.9, 464.5, 561.7, 490.9]], label: "Address"}
+      - id: proprietor_city
+        label: City/Town/Village
+        kind: text
+        required: true
+        source: "[S21 p.2]"
+        portal_step: proprietor_information
+        pdf: {page: 2, boxes: [[233.9, 490.9, 561.7, 517.0]], label: "City/Town/Village"}
+      - id: proprietor_lga
+        label: Local Government
+        kind: text
+        required: true
+        source: "[S21 p.2]"
+        portal_step: proprietor_information
+        pdf: {page: 2, boxes: [[233.9, 517.0, 561.7, 543.3]], label: "Local Government"}
+      - id: proprietor_state
+        label: State
+        kind: state
+        required: true
+        source: "[S21 p.2]"
+        portal_step: proprietor_information
+        pdf: {page: 2, boxes: [[233.9, 543.3, 561.7, 569.6]], label: "State"}
+
+# Files the user uploads on the portal. The Navigator lists them and never receives them.
+uploads:
+  - label: Recent passport photograph
+    source: "[S21 p.2] [S22 p.5]"
+  - label: Signature
+    source: "[S21 p.2] [S22 p.5]"
+  - label: Means of identification (one of the identity types above)
+    source: "[S21 p.2] [S22 p.5]"
+    note: The portal asks for each upload in image format [S22 p.5].
+
+# The portal's steps, in order [S22].
+portal_steps:
+  - id: log_in
+    title: Log in to the portal
+    source: "[S22 p.3]"
+    steps:
+      - Go to https://icrp.cac.gov.ng and click Login at the top right.
+      - Enter your username and password, then the one-time password sent to your registered email.
+  - id: name_reservation
+    title: Reserve the name
+    source: "[S22 p.3-4]"
+    steps:
+      - On the Dashboard, click Name Reservation, then New Reservation.
+      - Choose the Business Classification "Business Name" and the Business Type (for example Sole Proprietorship).
+      - Type your proposed name, select the Nature of Business and the Specific Nature of Business, and click Check Availability.
+      - If the name is not available, click Update Business Name and try your next option.
+      - Pay through Remita. When the payment succeeds, the reservation is approved and you receive an AV Code.
+  - id: start_registration
+    title: Start the registration
+    source: "[S22 p.5]"
+    steps:
+      - From the Dashboard, click Registration, then Register New Business.
+      - Enter your AV Code and click Continue.
+  - id: business_information
+    title: Enter the business information
+    source: "[S22 p.5]"
+    steps:
+      - Fill in the business email address, the business address and the date of business commencement.
+      - Click Save & Continue.
+  - id: proprietor_information
+    title: Enter the proprietor information
+    source: "[S22 p.5]"
+    steps:
+      - Fill in the proprietor's details, including your identity number and NIN, which you type here yourself.
+      - Click Save & Continue.
+  - id: uploads
+    title: Upload the proprietor's documents
+    source: "[S22 p.5]"
+    steps:
+      - For each proprietor, upload the means of identification, the passport photograph and the signature, as images.
+      - Click Add Proprietor Document, then Save & Continue.
+  - id: preview_and_submit
+    title: Preview, pay and submit
+    source: "[S22 p.6]"
+    steps:
+      - Check every detail on the Preview Page, then click Proceed to Payment.
+      - Complete the payment to submit. You are notified once the application is submitted.
+  - id: track
+    title: Track the application
+    source: "[S22 p.6]"
+    steps:
+      - "Pending: wait a minute and refresh the page."
+      - "Queried: click Action, then View Query History for the reason, then Modify Application to correct and resubmit."
+      - "Approved: click Action, then Download Certificate and Download Status Report."

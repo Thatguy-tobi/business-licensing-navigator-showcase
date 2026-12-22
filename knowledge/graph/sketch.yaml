@@ -1,0 +1,418 @@
+# SAMPLE: the packaged drinks (zobo) business only. The full graph is not published.
+#
+# Hand-drawn knowledge graph for the licensing navigator (Step 4).
+#
+# This is the answer key. In Step 5 an LLM extracts a graph from docs/ and we compare
+# its output against this file, then load the corrected graph into Neo4j.
+#
+# Every edge carries a `source` citation (same format as the summaries: S7 p.6, 3.1)
+# so the agent can explain why a step exists and where that rule comes from.
+#
+# How edges are written here (scripts/check_graph.py expands them):
+#   requirement.issued_by        -> ISSUED_BY edges
+#   requirement.applies_in       -> APPLIES_IN edges
+#   requirement.depends_on       -> DEPENDS_ON edges
+#   requirement.needs_documents  -> NEEDS_DOCUMENT edges
+#   business_type.requires       -> REQUIRES edges
+#
+# `group`: edges from the same node with the same group are alternatives; any one of them
+#          satisfies the rule (e.g. CAC business name OR CAC company).
+# `condition`: the edge only applies when the condition holds; the agent must ask about it.
+# `when`: the profile question that decides a `condition` (is_company, collects_personal_data,
+#         has_premises, pharmacist_owned); plan_steps asks about it when the answer is unknown.
+# `note` / `note_source`: a caveat the agent must pass on with that step.
+# `recurring`: a renewal or other ongoing duty; listed after the setup steps.
+# `reason` (DEPENDS_ON): why the step must come first, in the summary's own words, so the agent can
+#          answer "why X before Y?" from the graph.
+# `prerequisites_stated` (requirements with no DEPENDS_ON): true when the summary says the step is a
+#          starting point; false when it says what must come first is not stated. A missing edge
+#          then means "the sources do not say", not "nothing comes first".
+
+business_types:
+- id: bt_packaged_drinks
+  name: Packaged food and drinks producer (e.g. zobo)
+  requires:
+  - to: nafdac_facility_inspection
+    source: S4 p.2
+    note: NAFDAC lists beverages among products exempted from the small scale route unless the producer has adequate
+      technical skills and equipment; confirm with NAFDAC which route applies to a drink.
+    note_source: S4 p.2, 1.5
+  - to: nafdac_product_registration
+    source: S4 p.2, 1.4
+  - to: national_tax_id
+    source: S4 p.2
+  - to: lirs_corporate_taxpayer_id
+    source: S9
+    when: is_company
+    condition: the business is registered as a company
+  - to: lirs_business_premises
+    source: S9
+  - to: lirs_business_premises_renewal
+    source: S9
+  - to: oyo_business_premises
+    source: S13 p.2
+  - to: oyo_business_premises_renewal
+    source: S12 p.1
+  - to: ndpc_registration
+    source: S8 p.1, 1(1)
+    when: collects_personal_data
+    condition: keeps customer records and processes personal data of more than 200 people in six months
+states:
+- id: st_lagos
+  name: Lagos
+- id: st_oyo
+  name: Oyo
+regulators:
+- id: reg_cac
+  name: Corporate Affairs Commission (CAC)
+- id: reg_nrs
+  name: Nigeria Revenue Service (NRS)
+- id: reg_jrb
+  name: Joint Revenue Board (JRB)
+- id: reg_lirs
+  name: Lagos State Internal Revenue Service (LIRS)
+- id: reg_nafdac
+  name: National Agency for Food and Drug Administration and Control (NAFDAC)
+- id: reg_ndpc
+  name: Nigeria Data Protection Commission (NDPC)
+- id: reg_oyo_trade
+  name: Oyo State Ministry of Trade, Industry, Investment and Cooperatives
+- id: reg_oyirs
+  name: Oyo State Internal Revenue Service (OYIRS)
+requirements:
+- id: cac_business_name
+  name: CAC business name registration
+  doc: 01_cac_business_registration.md
+  issued_by:
+  - reg_cac
+  scope: national
+  source: S1
+  prerequisites_stated: true
+  needs_documents:
+  - to: doc_cac_bn_form
+    source: S1
+- id: cac_company
+  name: CAC company registration
+  doc: 01_cac_business_registration.md
+  issued_by:
+  - reg_cac
+  scope: national
+  source: S2
+  prerequisites_stated: true
+  needs_documents:
+  - to: doc_cac_pre_registration_form
+    source: S2
+- id: national_tax_id
+  name: National Tax ID (retrieved from CAC records)
+  doc: 02_tax_id.md
+  issued_by:
+  - reg_nrs
+  - reg_jrb
+  scope: national
+  source: S3
+  depends_on:
+  - to: cac_business_name
+    group: cac
+    source: S10
+    reason: A business's Tax ID comes from its CAC registration records, and a business retrieves it with its CAC
+      registration number.
+  - to: cac_company
+    group: cac
+    source: S10
+    reason: A business's Tax ID comes from its CAC registration records, and a business retrieves it with its CAC
+      registration number.
+  needs_documents:
+  - to: doc_cac_registration_number
+    source: S11
+- id: lirs_individual_taxpayer_id
+  name: Lagos individual Taxpayer ID (for a director)
+  doc: 02_tax_id.md
+  issued_by:
+  - reg_lirs
+  scope: state
+  applies_in:
+  - st_lagos
+  source: S9
+  prerequisites_stated: false
+  needs_documents:
+  - to: doc_bvn
+    source: S9
+- id: lirs_corporate_taxpayer_id
+  name: Lagos corporate Taxpayer ID
+  doc: 02_tax_id.md
+  issued_by:
+  - reg_lirs
+  scope: state
+  applies_in:
+  - st_lagos
+  source: S9
+  depends_on:
+  - to: cac_company
+    source: S9
+    reason: The Lagos corporate Taxpayer ID is created on the LIRS e-Tax platform with the company's CAC registration
+      number.
+  - to: lirs_individual_taxpayer_id
+    source: S9
+    reason: Creating the Lagos corporate Taxpayer ID asks for a director's Taxpayer ID.
+  needs_documents:
+  - to: doc_cac_registration_number
+    source: S9
+  - to: doc_director_taxpayer_id
+    source: S9
+- id: lirs_business_premises
+  name: Lagos business premises registration
+  doc: 06_lagos_business_premises.md
+  issued_by:
+  - reg_lirs
+  scope: state
+  applies_in:
+  - st_lagos
+  source: S9
+  prerequisites_stated: false
+- id: lirs_business_premises_renewal
+  name: Lagos business premises annual renewal
+  doc: 06_lagos_business_premises.md
+  issued_by:
+  - reg_lirs
+  scope: state
+  recurring: true
+  applies_in:
+  - st_lagos
+  source: S9
+  depends_on:
+  - to: lirs_business_premises
+    source: S9
+    reason: Businesses in Lagos register their premises and then renew that registration every year.
+- id: oyo_state_tax_id
+  name: Oyo State Tax ID (S-TIN)
+  doc: 08_oyo_state_tax_id.md
+  issued_by:
+  - reg_oyirs
+  scope: state
+  applies_in:
+  - st_oyo
+  source: S15
+  depends_on:
+  - to: cac_business_name
+    group: cac
+    source: S15
+    reason: The S-TIN registration form for a business asks for its RC number (the CAC registration number).
+  - to: cac_company
+    group: cac
+    source: S15
+    reason: The S-TIN registration form for a business asks for its RC number (the CAC registration number).
+  needs_documents:
+  - to: doc_cac_registration_number
+    source: S15
+- id: oyo_tax_clearance
+  name: Oyo tax clearance certificate (last 3 years)
+  doc: 08_oyo_state_tax_id.md
+  issued_by:
+  - reg_oyirs
+  scope: state
+  applies_in:
+  - st_oyo
+  source: S15
+  prerequisites_stated: false
+  needs_documents:
+  - to: doc_oyo_tax_receipts_3y
+    source: S15
+- id: oyo_business_premises
+  name: Oyo business premises registration
+  doc: 07_oyo_business_premises.md
+  issued_by:
+  - reg_oyo_trade
+  scope: state
+  applies_in:
+  - st_oyo
+  source: S13 p.1
+  depends_on:
+  - to: cac_business_name
+    group: cac
+    source: S12 p.4
+    reason: The application to the Ministry of Trade must include the business's CAC certificate.
+  - to: cac_company
+    group: cac
+    source: S12 p.4
+    reason: The application to the Ministry of Trade must include the business's CAC certificate.
+  - to: oyo_tax_clearance
+    source: S12 p.4
+    reason: The application must include the last 3 years' personal income tax clearance certificate from the Oyo
+      State Internal Revenue Service.
+  needs_documents:
+  - to: doc_oyo_premises_application_letter
+    source: S12 p.4
+  - to: doc_cac_certificate
+    source: S12 p.4
+  - to: doc_oyo_tax_clearance_certificate
+    source: S12 p.4
+  - to: doc_oyo_premises_fee_receipt
+    source: S12 p.4
+- id: oyo_business_premises_renewal
+  name: Oyo business premises annual renewal
+  doc: 07_oyo_business_premises.md
+  issued_by:
+  - reg_oyo_trade
+  scope: state
+  recurring: true
+  applies_in:
+  - st_oyo
+  source: S12 p.1
+  depends_on:
+  - to: oyo_business_premises
+    source: S12 p.1
+    reason: Registration of a business must be renewed every year.
+- id: nafdac_facility_inspection
+  name: NAFDAC production facility inspection
+  doc: 03_nafdac_food_registration.md
+  issued_by:
+  - reg_nafdac
+  scope: national
+  source: S4 p.3, 5.1
+  depends_on:
+  - to: national_tax_id
+    source: S4 p.2
+    reason: The NAFDAC portal asks you to validate your Tax ID before the application for the facility inspection
+      can be saved.
+  - to: cac_business_name
+    group: cac
+    source: S4 p.3, 4.1.1
+    reason: Evidence of business incorporation or business name must go with the application for the facility inspection.
+  - to: cac_company
+    group: cac
+    source: S4 p.3, 4.1.1
+    reason: Evidence of business incorporation or business name must go with the application for the facility inspection.
+  needs_documents:
+  - to: doc_nafdac_application_letter
+    source: S4 p.3, 4.1
+  - to: doc_cac_certificate
+    source: S4 p.3, 4.1.1
+  - to: doc_trademark_evidence
+    source: S4 p.3, 4.1.2
+  - to: doc_label_artwork
+    source: S4 p.3, 4.1.3
+  - to: doc_organogram
+    source: S4 p.3, 4.1.4
+  - to: doc_sops
+    source: S4 p.3, 4.1.7
+  - to: doc_food_handler_medical
+    source: S4 p.3, 4.1.9
+  - to: doc_raw_materials_list
+    source: S4 p.3, 4.1.10
+  - to: doc_certificates_of_analysis
+    source: S4 p.3, 4.1.11
+  - to: doc_equipment_list
+    source: S4 p.3, 4.1.13
+  - to: doc_fumigation_certificate
+    source: S4 p.3, 4.1.15
+- id: nafdac_product_registration
+  name: NAFDAC product registration (NAFDAC number)
+  doc: 03_nafdac_food_registration.md
+  issued_by:
+  - reg_nafdac
+  scope: national
+  source: S4 p.2, 1.4
+  depends_on:
+  - to: nafdac_facility_inspection
+    source: S4 p.3, 5.1
+    reason: Samples are taken for laboratory analysis only if the facility inspection is satisfactory; the report
+      then goes to NAFDAC's Registration and Regulatory Affairs Directorate.
+  - to: cac_business_name
+    group: cac
+    source: S5 p.1
+    reason: On the micro / kitchen scale route, evidence of CAC registration goes with the registration form.
+  - to: cac_company
+    group: cac
+    source: S5 p.1
+    reason: On the micro / kitchen scale route, evidence of CAC registration goes with the registration form.
+  needs_documents:
+  - to: doc_vetting_sample_and_labels
+    source: S5 p.1
+  - to: doc_nafdac_payment_receipt
+    source: S5 p.1
+  - to: doc_nafdac_registration_form
+    source: S5 p.1
+  - to: doc_site_use_agreement
+    source: S5 p.1
+  - to: doc_cac_certificate
+    source: S5 p.1
+  - to: doc_food_handler_medical
+    source: S5 p.1
+  - to: doc_fumigation_certificate
+    source: S5 p.1
+- id: ndpc_registration
+  name: NDPC registration as a data controller of major importance
+  doc: 05_ndpc_data_protection_registration.md
+  issued_by:
+  - reg_ndpc
+  scope: national
+  source: S8 p.1, 1(1)
+  prerequisites_stated: false
+documents:
+- id: doc_cac_bn_form
+  name: CAC-BNol business name pre-registration form
+- id: doc_cac_pre_registration_form
+  name: CAC company pre-registration form and supporting documents
+- id: doc_cac_certificate
+  name: CAC certificate (incorporation or business name)
+- id: doc_cac_registration_number
+  name: CAC registration number
+- id: doc_bvn
+  name: Bank Verification Number (BVN) and date of birth
+- id: doc_director_taxpayer_id
+  name: Director's Lagos Taxpayer ID
+- id: doc_nafdac_application_letter
+  name: Application letter to the Director General of NAFDAC
+- id: doc_trademark_evidence
+  name: Evidence of trademark registration
+- id: doc_label_artwork
+  name: Coloured product label artwork
+- id: doc_organogram
+  name: Company organogram and key personnel credentials
+- id: doc_sops
+  name: Standard operating procedures
+- id: doc_food_handler_medical
+  name: Food handler medical fitness certificate
+- id: doc_raw_materials_list
+  name: List of raw materials and their sources
+- id: doc_certificates_of_analysis
+  name: Certificates of analysis (raw materials and finished product)
+- id: doc_equipment_list
+  name: List of production equipment
+- id: doc_fumigation_certificate
+  name: Fumigation certificate
+- id: doc_vetting_sample_and_labels
+  name: One vetting sample and three labels
+- id: doc_nafdac_payment_receipt
+  name: Receipt of payment for production registration
+- id: doc_nafdac_registration_form
+  name: Completed NAFDAC MSME registration form
+- id: doc_site_use_agreement
+  name: Site use agreement (where applicable)
+- id: doc_oyo_premises_application_letter
+  name: Application letter to the Honourable Commissioner, Oyo Ministry of Trade
+- id: doc_oyo_tax_clearance_certificate
+  name: Personal income tax clearance certificate for the last 3 years (Oyo State Internal Revenue Service)
+- id: doc_oyo_premises_fee_receipt
+  name: Evidence of payment of the Oyo business premises registration fee
+- id: doc_oyo_tax_receipts_3y
+  name: Receipts of tax payments for the 3 years before the request
+open_questions:
+- Oyo premises fees depend on a class of business the Ministry assigns (S12 p.7 onward); the sources do not say
+  which class a zobo producer, pharmacy or online store is. No fee in the graph; the agent quotes the table only
+  as a guide.
+- Oyo S-TIN. The sources do not say who must register, so no business type REQUIRES it. It is in the graph so the
+  agent can explain it, not as a plan step.
+- Oyo tax clearance needs three years of tax receipts (S15); how a new business meets the 3-year requirement for
+  premises registration is not stated.
+- Oyo premises registration applies to "all business owners in the State" (S13); unlike Lagos, no "operates from
+  premises" condition is stated, so online stores get it unconditionally.
+- Lagos business premises registration may need a Lagos Taxpayer ID first, but S9 does not say so (nor that it is
+  done on the e-Tax platform). No DEPENDS_ON edge until a source confirms it. The Lagos summary used to imply this;
+  it was corrected in Step 5 after Sonnet extracted the unsupported link from it.
+- Lagos local government permits (trade licence, health permit) have no official online source in our set. They
+  are left out; the agent should say so and point to the LGA office.
+- NAFDAC lists beverages among products exempted from the small scale route unless the applicant has adequate technical
+  skills and equipment (S4 p.2, 1.5). The graph uses one NAFDAC path for drinks; the agent must mention this caveat
+  for zobo.
+- The NDPC registration process (steps, documents) is not in our source, so the node has no documents.

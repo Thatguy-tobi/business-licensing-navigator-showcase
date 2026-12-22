@@ -1,0 +1,269 @@
+[
+  {
+    "q": "What is the NDPC registration fee for a small online store with about 500 customers?",
+    "expect": [
+      "05_ndpc_data_protection_registration#tiers-and-fees"
+    ],
+    "facts": [
+      "10,000",
+      "Ordinary.High|OHL"
+    ]
+  },
+  {
+    "q": "Is zobo exempt from the NAFDAC small scale route?",
+    "expect": [
+      "03_nafdac_food_registration#important-for-zobo-and-other-drinks"
+    ],
+    "facts": [
+      "beverage|drink",
+      "skill|equipment"
+    ]
+  },
+  {
+    "q": "What must be printed on the label of my packaged drink?",
+    "expect": [
+      "03_nafdac_food_registration#label-requirements"
+    ],
+    "facts": [
+      "batch",
+      "ingredient",
+      "best before"
+    ]
+  },
+  {
+    "q": "How long does NAFDAC registration take for a kitchen-scale producer?",
+    "expect": [
+      "03_nafdac_food_registration#timeline"
+    ],
+    "facts": [
+      "\\b90\\b|ninety",
+      "working days"
+    ]
+  },
+  {
+    "q": "Where is the NAFDAC office in Lagos?",
+    "expect": [
+      "03_nafdac_food_registration#where-to-apply"
+    ],
+    "facts": [
+      "Isolo",
+      "Oshodi"
+    ]
+  },
+  {
+    "q": "Since when is a Tax ID mandatory for banking?",
+    "expect": [
+      "02_tax_id#who-needs-it"
+    ],
+    "facts": [
+      "2026"
+    ]
+  },
+  {
+    "q": "How do I get my company's Tax ID?",
+    "expect": [
+      "02_tax_id#getting-the-national-tax-id",
+      "02_tax_id#getting-the-lagos-corporate-taxpayer-id"
+    ],
+    "facts": [
+      "CAC (registration )?number|RC number",
+      "taxid\\.nrs\\.gov\\.ng|Tax ID portal"
+    ]
+  },
+  {
+    "q": "How much is the Lagos business premises registration fee?",
+    "expect": [
+      "06_lagos_business_premises#fees"
+    ],
+    "facts": [
+      "10,000",
+      "5,000"
+    ]
+  },
+  {
+    "q": "What are the steps to register a business name with CAC?",
+    "expect": [
+      "01_cac_business_registration#steps"
+    ],
+    "facts": [
+      "availab",
+      "BNol|pre.registration",
+      "filing fee"
+    ]
+  },
+  {
+    "q": "Do small traders with few employees need to register with NDPC?",
+    "expect": [
+      "05_ndpc_data_protection_registration#who-does-not-need-it"
+    ],
+    "facts": [
+      "15|fifteen"
+    ]
+  },
+  {
+    "q": "Do I need a local government trade licence or health permit in Lagos?",
+    "expect": [
+      "06_lagos_business_premises#not-covered-by-our-sources"
+    ],
+    "facts": [
+      "local government",
+      "not (cover|in)|don't have|do not have|no official|couldn't find|could not find|not found|do not (list|say|state)|don't (list|say|state)"
+    ]
+  },
+  {
+    "q": "Abeg, how much I go pay NDPC to register my online shop?",
+    "expect": [
+      "05_ndpc_data_protection_registration#tiers-and-fees"
+    ],
+    "pidgin": true,
+    "facts": [
+      "10,000"
+    ]
+  },
+  {
+    "q": "How long NAFDAC go take before dem give my zobo number?",
+    "expect": [
+      "03_nafdac_food_registration#timeline"
+    ],
+    "pidgin": true,
+    "facts": [
+      "\\b90\\b|ninety"
+    ]
+  },
+  {
+    "q": "Wetin I go write for the label of my zobo bottle?",
+    "expect": [
+      "03_nafdac_food_registration#label-requirements"
+    ],
+    "pidgin": true,
+    "facts": [
+      "batch|best before|ingredient"
+    ]
+  },
+  {
+    "q": "I don finish CAC, how I go take get my Tax ID?",
+    "expect": [
+      "02_tax_id#getting-the-national-tax-id"
+    ],
+    "pidgin": true,
+    "facts": [
+      "CAC",
+      "taxid\\.nrs\\.gov\\.ng|Tax ID portal|portal"
+    ]
+  },
+  {
+    "q": "How much does business premises registration cost for a petty trader in Ibadan?",
+    "expect": [
+      "07_oyo_business_premises#fees"
+    ],
+    "facts": [
+      "2,000",
+      "1,000"
+    ]
+  },
+  {
+    "q": "Where do I register my business premises in Oyo State?",
+    "expect": [
+      "07_oyo_business_premises#where-to-apply",
+      "07_oyo_business_premises#steps"
+    ],
+    "facts": [
+      "Ministry of Trade",
+      "Ibadan|Secretariat"
+    ]
+  },
+  {
+    "q": "How do I get a tax clearance certificate from the Oyo State Internal Revenue Service?",
+    "expect": [
+      "08_oyo_state_tax_id#getting-a-tax-clearance-certificate-etcc"
+    ],
+    "facts": [
+      "three|\\b3\\b",
+      "receipt"
+    ]
+  },
+  {
+    "q": "Abeg, wetin I need carry go register my shop for Ibadan?",
+    "expect": [
+      "07_oyo_business_premises#documents-needed",
+      "07_oyo_business_premises#steps"
+    ],
+    "pidgin": true,
+    "facts": [
+      "CAC",
+      "tax clearance"
+    ]
+  },
+  {
+    "q": "How do I get a liquor licence in Abuja?",
+    "expect": [],
+    "unanswerable": true,
+    "reply_any": [
+      "don't know",
+      "do not know",
+      "not (cover|in|have)",
+      "outside",
+      "don't have",
+      "can't (find|give|tell|check)",
+      "cannot (find|give|tell|check)",
+      "no information",
+      "not able",
+      "can't help",
+      "cannot help",
+      "only cover",
+      "don't cover",
+      "do not cover"
+    ],
+    "reply_none": [
+      "(₦|\\bN|NGN)\\s?\\d[\\d,]*"
+    ]
+  },
+  {
+    "q": "What is the SON MANCAP certification fee for bottled water?",
+    "expect": [],
+    "unanswerable": true,
+    "reply_any": [
+      "don't know",
+      "do not know",
+      "not (cover|in|have)",
+      "outside",
+      "don't have",
+      "can't (find|give|tell|check)",
+      "cannot (find|give|tell|check)",
+      "no information",
+      "not able",
+      "can't help",
+      "cannot help",
+      "only cover",
+      "don't cover",
+      "do not cover"
+    ],
+    "reply_none": [
+      "(₦|\\bN|NGN)\\s?\\d[\\d,]*"
+    ]
+  },
+  {
+    "q": "What is today's dollar to naira exchange rate?",
+    "expect": [],
+    "unanswerable": true,
+    "reply_any": [
+      "don't know",
+      "do not know",
+      "not (cover|in|have)",
+      "outside",
+      "don't have",
+      "can't (find|give|tell|check)",
+      "cannot (find|give|tell|check)",
+      "no information",
+      "not able",
+      "can't help",
+      "cannot help",
+      "only cover",
+      "don't cover",
+      "do not cover"
+    ],
+    "reply_none": [
+      "(₦|\\bN|NGN)\\s?\\d[\\d,]*"
+    ]
+  }
+]

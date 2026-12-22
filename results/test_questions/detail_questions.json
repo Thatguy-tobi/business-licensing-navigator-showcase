@@ -1,0 +1,158 @@
+[
+  {
+    "q": "What does NAFDAC expect of the staff in a small food factory: clothing, hygiene, illness?",
+    "expect": [
+      [
+        "S4",
+        "1. Personnel"
+      ]
+    ]
+  },
+  {
+    "q": "What does NAFDAC require for the store where finished products are kept?",
+    "expect": [
+      [
+        "S4",
+        "3. Finished Product Store"
+      ]
+    ]
+  },
+  {
+    "q": "What information must the label on my bottled zobo show?",
+    "expect": [
+      [
+        "S4",
+        "11. Label"
+      ],
+      [
+        "S5",
+        "LABEL"
+      ]
+    ]
+  },
+  {
+    "q": "How should a small food producer handle consumer complaints and product recalls?",
+    "expect": [
+      [
+        "S4",
+        "8. Consumer Complaint"
+      ]
+    ]
+  },
+  {
+    "q": "What environmental sanitation does NAFDAC expect around a small production site?",
+    "expect": [
+      [
+        "S4",
+        "7. Environmental"
+      ]
+    ]
+  },
+  {
+    "q": "How does NAFDAC take samples of my products during registration?",
+    "expect": [
+      [
+        "S5",
+        "Step 4: Sampling"
+      ]
+    ]
+  },
+  {
+    "q": "How do I collect my NAFDAC registration certificate?",
+    "expect": [
+      [
+        "S5",
+        "Step 6"
+      ]
+    ]
+  },
+  {
+    "q": "How long does it take to get an e-TCC from LIRS?",
+    "expect": [
+      [
+        "S9",
+        "How long will it take to obtain e-T"
+      ]
+    ]
+  },
+  {
+    "q": "What should I do if I lose my Lagos e-TCC?",
+    "expect": [
+      [
+        "S9",
+        "I lost my e-TCC"
+      ]
+    ]
+  },
+  {
+    "q": "Is there a penalty in Lagos for failing to file my tax returns?",
+    "expect": [
+      [
+        "S9",
+        "penalty for failing to f"
+      ],
+      [
+        "S9",
+        "implication of not fili"
+      ],
+      [
+        "S9",
+        "fail to file my i"
+      ]
+    ]
+  },
+  {
+    "q": "What obligations does a data controller of major importance have under the NDPC notice?",
+    "expect": [
+      [
+        "S8",
+        "5. Statutory Obligations"
+      ]
+    ]
+  },
+  {
+    "q": "How can I pay the Oyo business premises fee online?",
+    "expect": [
+      [
+        "S12",
+        "online payments"
+      ],
+      [
+        "S15",
+        "Payment"
+      ]
+    ]
+  },
+  {
+    "q": "What law is Oyo business premises registration based on?",
+    "expect": [
+      [
+        "S12",
+        "Legal Basis"
+      ]
+    ]
+  },
+  {
+    "q": "Does Oyo State require a tax clearance certificate before a business can register its premises?",
+    "expect": [
+      [
+        "S18",
+        ""
+      ],
+      [
+        "S13",
+        ""
+      ]
+    ]
+  },
+  {
+    "q": "Wetin NAFDAC dey check for the equipment wey I go use produce zobo?",
+    "expect": [
+      [
+        "S4",
+        "4. Equipment"
+      ]
+    ],
+    "pidgin": true
+  }
+]

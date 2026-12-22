@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Navigator</title>
+    <meta name="description" content="Register your business in Nigeria in the right order, with the official source for each step." />
+    <!-- Geist from Google Fonts for now; self-host it before production (see README) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <script>
+      // light or dark before the page draws, so it never flashes the wrong one (src/state.jsx takes over after)
+      try {
+        var theme = new URLSearchParams(location.search).get("theme") || JSON.parse(localStorage.getItem("navigator-theme"));
+        if (theme !== "light" && theme !== "dark") theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.dataset.theme = theme;
+      } catch (e) { /* storage blocked: the app sets it once it loads */ }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

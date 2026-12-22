@@ -1,0 +1,122 @@
+[
+  {
+    "id": "S1",
+    "regulator": "Corporate Affairs Commission (CAC)",
+    "title": "Registration steps for business names",
+    "url": "https://www.cac.gov.ng/services/business-name"
+  },
+  {
+    "id": "S2",
+    "regulator": "Corporate Affairs Commission (CAC)",
+    "title": "Company registration",
+    "url": "https://www.cac.gov.ng/services/company-registration"
+  },
+  {
+    "id": "S3",
+    "regulator": "Nigeria Revenue Service (NRS) and Joint Revenue Board (JRB)",
+    "title": "Nigerian Tax ID portal: Retrieve and verify your Tax ID (homepage)",
+    "url": "https://taxid.nrs.gov.ng/",
+    "manual": true
+  },
+  {
+    "id": "S4",
+    "regulator": "NAFDAC",
+    "title": "Guidelines for production inspection of small scale food enterprises in Nigeria (new applicants), FSAN-GDL-005-03",
+    "url": "https://nafdac.gov.ng/wp-content/uploads/Files/Resources/Guidelines/FSAN/2025-2030/Guidelines-for-Inspection-of-Small-Scale-Enterprises.pdf"
+  },
+  {
+    "id": "S5",
+    "regulator": "NAFDAC",
+    "title": "Procedure and requirements for registration of MSME products",
+    "url": "https://www.nafdac.gov.ng/wp-content/uploads/Files/Resources/MSME/PROCEDURE-FOR-REGISTRATION-OF-MSME-PRODUCTSx.pdf"
+  },
+  {
+    "id": "S8",
+    "regulator": "Nigeria Data Protection Commission (NDPC)",
+    "title": "Guidance notice on registration of data controllers and data processors of major importance, NDPC/HQ/GN/VOL.03/B/24",
+    "url": "https://ndpc.gov.ng/wp-content/uploads/2025/07/Updated-Guidance-Notice-on-Registtration-2024.pdf"
+  },
+  {
+    "id": "S9",
+    "regulator": "Lagos State Internal Revenue Service (LIRS)",
+    "title": "LIRS frequently asked questions",
+    "url": "https://lirs.gov.ng/faq"
+  },
+  {
+    "id": "S10",
+    "regulator": "Nigeria Revenue Service (NRS) and Joint Revenue Board (JRB)",
+    "title": "Nigerian Tax ID portal: What is a Tax ID?",
+    "url": "https://taxid.nrs.gov.ng/what-is-a-tax-id",
+    "manual": true
+  },
+  {
+    "id": "S11",
+    "regulator": "Nigeria Revenue Service (NRS) and Joint Revenue Board (JRB)",
+    "title": "Nigerian Tax ID portal: How it works",
+    "url": "https://taxid.nrs.gov.ng/how-it-works",
+    "manual": true
+  },
+  {
+    "id": "S12",
+    "regulator": "Oyo State Ministry of Trade, Industry and Cooperatives",
+    "title": "Procedures for Registration of Business Premises (December 2022)",
+    "url": "https://trade.oyostate.gov.ng/download/procedures-for-registration-of-business-premises/?wpdmdl=19908"
+  },
+  {
+    "id": "S13",
+    "regulator": "Oyo State Ministry of Trade, Industry and Cooperatives",
+    "title": "Regulatory Process for Professional and Business Premises Registration (December 2023)",
+    "url": "https://trade.oyostate.gov.ng/download/regulatory-process-for-professional-and-business-premises-registration/?wpdmdl=20769",
+    "ocr": true
+  },
+  {
+    "id": "S15",
+    "regulator": "Oyo State Internal Revenue Service (OYIRS)",
+    "title": "Self-service portal: Apply for S-TIN (Oyo State Revenue Data Management System)",
+    "url": "https://selfservice.oyostatebir.com/"
+  },
+  {
+    "id": "S16",
+    "regulator": "Oyo State Ministry of Trade, Industry and Cooperatives",
+    "title": "Notice of Changes in Regulatory Process (December 2024)",
+    "url": "https://trade.oyostate.gov.ng/download/notice-of-changes-in-regulatory-process/?wpdmdl=26444"
+  },
+  {
+    "id": "S17",
+    "regulator": "Oyo State Ministry of Trade, Industry and Cooperatives",
+    "title": "Ministry of Trade Service Level Agreement (December 2023)",
+    "url": "https://trade.oyostate.gov.ng/download/ministry-of-trade-service-level-agreement/?wpdmdl=20741",
+    "ocr": true
+  },
+  {
+    "id": "S18",
+    "regulator": "Oyo State Internal Revenue Service (OYIRS)",
+    "title": "News: Oyo Govt enforces tax clearance certificate as precondition for business transactions by MDAs (1 December 2023)",
+    "url": "https://bir.oyostate.gov.ng/oyo-govt-enforces-tax-clearance-certificate-as-precondition-for-business-transactions-by-mdas/"
+  },
+  {
+    "id": "S19",
+    "regulator": "Oyo State Internal Revenue Service (OYIRS)",
+    "title": "Public Notice on Business-Related Revenue in Oyo State for Ease of Doing Business",
+    "url": "https://bir.oyostate.gov.ng/download/public-notice-on-business-related-revenue-in-oyo-state-for-ease-of-doing-busin/?wpdmdl=20149",
+    "ocr": true
+  },
+  {
+    "id": "S20",
+    "regulator": "Oyo State Internal Revenue Service (OYIRS)",
+    "title": "Consolidated Schedule Year 2025",
+    "url": "https://bir.oyostate.gov.ng/download/consolidated-schedule-year-2025/?wpdmdl=20274"
+  },
+  {
+    "id": "S21",
+    "regulator": "Corporate Affairs Commission (CAC)",
+    "title": "Application to register business name (form)",
+    "url": "https://news.cac.gov.ng/wp-content/uploads/2024/05/Business-Name-Form.pdf"
+  },
+  {
+    "id": "S22",
+    "regulator": "Corporate Affairs Commission (CAC)",
+    "title": "Company Registration Portal (CRP) user guide",
+    "url": "https://icrp.cac.gov.ng/assets/docs/crp-user-guide.pdf"
+  }
+]

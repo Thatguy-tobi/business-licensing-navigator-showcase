@@ -1,0 +1,892 @@
+{
+  "nodes": [
+    {
+      "id": "bt_packaged_drinks",
+      "label": "BusinessType",
+      "name": "Packaged food and drinks producer (e.g. zobo)"
+    },
+    {
+      "id": "st_lagos",
+      "label": "State",
+      "name": "Lagos"
+    },
+    {
+      "id": "st_oyo",
+      "label": "State",
+      "name": "Oyo"
+    },
+    {
+      "id": "reg_cac",
+      "label": "Regulator",
+      "name": "Corporate Affairs Commission (CAC)"
+    },
+    {
+      "id": "reg_nrs",
+      "label": "Regulator",
+      "name": "Nigeria Revenue Service (NRS)"
+    },
+    {
+      "id": "reg_jrb",
+      "label": "Regulator",
+      "name": "Joint Revenue Board (JRB)"
+    },
+    {
+      "id": "reg_lirs",
+      "label": "Regulator",
+      "name": "Lagos State Internal Revenue Service (LIRS)"
+    },
+    {
+      "id": "reg_nafdac",
+      "label": "Regulator",
+      "name": "National Agency for Food and Drug Administration and Control (NAFDAC)"
+    },
+    {
+      "id": "reg_ndpc",
+      "label": "Regulator",
+      "name": "Nigeria Data Protection Commission (NDPC)"
+    },
+    {
+      "id": "reg_oyo_trade",
+      "label": "Regulator",
+      "name": "Oyo State Ministry of Trade, Industry, Investment and Cooperatives"
+    },
+    {
+      "id": "reg_oyirs",
+      "label": "Regulator",
+      "name": "Oyo State Internal Revenue Service (OYIRS)"
+    },
+    {
+      "id": "doc_cac_bn_form",
+      "label": "RequiredDocument",
+      "name": "CAC-BNol business name pre-registration form"
+    },
+    {
+      "id": "doc_cac_pre_registration_form",
+      "label": "RequiredDocument",
+      "name": "CAC company pre-registration form and supporting documents"
+    },
+    {
+      "id": "doc_cac_certificate",
+      "label": "RequiredDocument",
+      "name": "CAC certificate (incorporation or business name)"
+    },
+    {
+      "id": "doc_cac_registration_number",
+      "label": "RequiredDocument",
+      "name": "CAC registration number"
+    },
+    {
+      "id": "doc_bvn",
+      "label": "RequiredDocument",
+      "name": "Bank Verification Number (BVN) and date of birth"
+    },
+    {
+      "id": "doc_director_taxpayer_id",
+      "label": "RequiredDocument",
+      "name": "Director's Lagos Taxpayer ID"
+    },
+    {
+      "id": "doc_nafdac_application_letter",
+      "label": "RequiredDocument",
+      "name": "Application letter to the Director General of NAFDAC"
+    },
+    {
+      "id": "doc_trademark_evidence",
+      "label": "RequiredDocument",
+      "name": "Evidence of trademark registration"
+    },
+    {
+      "id": "doc_label_artwork",
+      "label": "RequiredDocument",
+      "name": "Coloured product label artwork"
+    },
+    {
+      "id": "doc_organogram",
+      "label": "RequiredDocument",
+      "name": "Company organogram and key personnel credentials"
+    },
+    {
+      "id": "doc_sops",
+      "label": "RequiredDocument",
+      "name": "Standard operating procedures"
+    },
+    {
+      "id": "doc_food_handler_medical",
+      "label": "RequiredDocument",
+      "name": "Food handler medical fitness certificate"
+    },
+    {
+      "id": "doc_raw_materials_list",
+      "label": "RequiredDocument",
+      "name": "List of raw materials and their sources"
+    },
+    {
+      "id": "doc_certificates_of_analysis",
+      "label": "RequiredDocument",
+      "name": "Certificates of analysis (raw materials and finished product)"
+    },
+    {
+      "id": "doc_equipment_list",
+      "label": "RequiredDocument",
+      "name": "List of production equipment"
+    },
+    {
+      "id": "doc_fumigation_certificate",
+      "label": "RequiredDocument",
+      "name": "Fumigation certificate"
+    },
+    {
+      "id": "doc_vetting_sample_and_labels",
+      "label": "RequiredDocument",
+      "name": "One vetting sample and three labels"
+    },
+    {
+      "id": "doc_nafdac_payment_receipt",
+      "label": "RequiredDocument",
+      "name": "Receipt of payment for production registration"
+    },
+    {
+      "id": "doc_nafdac_registration_form",
+      "label": "RequiredDocument",
+      "name": "Completed NAFDAC MSME registration form"
+    },
+    {
+      "id": "doc_site_use_agreement",
+      "label": "RequiredDocument",
+      "name": "Site use agreement (where applicable)"
+    },
+    {
+      "id": "doc_oyo_premises_application_letter",
+      "label": "RequiredDocument",
+      "name": "Application letter to the Honourable Commissioner, Oyo Ministry of Trade"
+    },
+    {
+      "id": "doc_oyo_tax_clearance_certificate",
+      "label": "RequiredDocument",
+      "name": "Personal income tax clearance certificate for the last 3 years (Oyo State Internal Revenue Service)"
+    },
+    {
+      "id": "doc_oyo_premises_fee_receipt",
+      "label": "RequiredDocument",
+      "name": "Evidence of payment of the Oyo business premises registration fee"
+    },
+    {
+      "id": "doc_oyo_tax_receipts_3y",
+      "label": "RequiredDocument",
+      "name": "Receipts of tax payments for the 3 years before the request"
+    },
+    {
+      "id": "cac_business_name",
+      "label": "Requirement",
+      "name": "CAC business name registration",
+      "doc": "01_cac_business_registration.md",
+      "scope": "national",
+      "source": "S1",
+      "recurring": false,
+      "prerequisites_stated": true
+    },
+    {
+      "id": "cac_company",
+      "label": "Requirement",
+      "name": "CAC company registration",
+      "doc": "01_cac_business_registration.md",
+      "scope": "national",
+      "source": "S2",
+      "recurring": false,
+      "prerequisites_stated": true
+    },
+    {
+      "id": "national_tax_id",
+      "label": "Requirement",
+      "name": "National Tax ID (retrieved from CAC records)",
+      "doc": "02_tax_id.md",
+      "scope": "national",
+      "source": "S3",
+      "recurring": false
+    },
+    {
+      "id": "lirs_individual_taxpayer_id",
+      "label": "Requirement",
+      "name": "Lagos individual Taxpayer ID (for a director)",
+      "doc": "02_tax_id.md",
+      "scope": "state",
+      "source": "S9",
+      "recurring": false,
+      "prerequisites_stated": false
+    },
+    {
+      "id": "lirs_corporate_taxpayer_id",
+      "label": "Requirement",
+      "name": "Lagos corporate Taxpayer ID",
+      "doc": "02_tax_id.md",
+      "scope": "state",
+      "source": "S9",
+      "recurring": false
+    },
+    {
+      "id": "lirs_business_premises",
+      "label": "Requirement",
+      "name": "Lagos business premises registration",
+      "doc": "06_lagos_business_premises.md",
+      "scope": "state",
+      "source": "S9",
+      "recurring": false,
+      "prerequisites_stated": false
+    },
+    {
+      "id": "lirs_business_premises_renewal",
+      "label": "Requirement",
+      "name": "Lagos business premises annual renewal",
+      "doc": "06_lagos_business_premises.md",
+      "scope": "state",
+      "source": "S9",
+      "recurring": true
+    },
+    {
+      "id": "oyo_state_tax_id",
+      "label": "Requirement",
+      "name": "Oyo State Tax ID (S-TIN)",
+      "doc": "08_oyo_state_tax_id.md",
+      "scope": "state",
+      "source": "S15",
+      "recurring": false
+    },
+    {
+      "id": "oyo_tax_clearance",
+      "label": "Requirement",
+      "name": "Oyo tax clearance certificate (last 3 years)",
+      "doc": "08_oyo_state_tax_id.md",
+      "scope": "state",
+      "source": "S15",
+      "recurring": false,
+      "prerequisites_stated": false
+    },
+    {
+      "id": "oyo_business_premises",
+      "label": "Requirement",
+      "name": "Oyo business premises registration",
+      "doc": "07_oyo_business_premises.md",
+      "scope": "state",
+      "source": "S13 p.1",
+      "recurring": false
+    },
+    {
+      "id": "oyo_business_premises_renewal",
+      "label": "Requirement",
+      "name": "Oyo business premises annual renewal",
+      "doc": "07_oyo_business_premises.md",
+      "scope": "state",
+      "source": "S12 p.1",
+      "recurring": true
+    },
+    {
+      "id": "nafdac_facility_inspection",
+      "label": "Requirement",
+      "name": "NAFDAC production facility inspection",
+      "doc": "03_nafdac_food_registration.md",
+      "scope": "national",
+      "source": "S4 p.3, 5.1",
+      "recurring": false
+    },
+    {
+      "id": "nafdac_product_registration",
+      "label": "Requirement",
+      "name": "NAFDAC product registration (NAFDAC number)",
+      "doc": "03_nafdac_food_registration.md",
+      "scope": "national",
+      "source": "S4 p.2, 1.4",
+      "recurring": false
+    },
+    {
+      "id": "ndpc_registration",
+      "label": "Requirement",
+      "name": "NDPC registration as a data controller of major importance",
+      "doc": "05_ndpc_data_protection_registration.md",
+      "scope": "national",
+      "source": "S8 p.1, 1(1)",
+      "recurring": false,
+      "prerequisites_stated": false
+    }
+  ],
+  "edges": [
+    {
+      "type": "REQUIRES",
+      "from": "bt_packaged_drinks",
+      "to": "nafdac_facility_inspection",
+      "source": "S4 p.2",
+      "note": "NAFDAC lists beverages among products exempted from the small scale route unless the producer has adequate technical skills and equipment; confirm with NAFDAC which route applies to a drink.",
+      "note_source": "S4 p.2, 1.5"
+    },
+    {
+      "type": "REQUIRES",
+      "from": "bt_packaged_drinks",
+      "to": "nafdac_product_registration",
+      "source": "S4 p.2, 1.4"
+    },
+    {
+      "type": "REQUIRES",
+      "from": "bt_packaged_drinks",
+      "to": "national_tax_id",
+      "source": "S4 p.2"
+    },
+    {
+      "type": "REQUIRES",
+      "from": "bt_packaged_drinks",
+      "to": "lirs_corporate_taxpayer_id",
+      "source": "S9",
+      "when": "is_company",
+      "condition": "the business is registered as a company"
+    },
+    {
+      "type": "REQUIRES",
+      "from": "bt_packaged_drinks",
+      "to": "lirs_business_premises",
+      "source": "S9"
+    },
+    {
+      "type": "REQUIRES",
+      "from": "bt_packaged_drinks",
+      "to": "lirs_business_premises_renewal",
+      "source": "S9"
+    },
+    {
+      "type": "REQUIRES",
+      "from": "bt_packaged_drinks",
+      "to": "oyo_business_premises",
+      "source": "S13 p.2"
+    },
+    {
+      "type": "REQUIRES",
+      "from": "bt_packaged_drinks",
+      "to": "oyo_business_premises_renewal",
+      "source": "S12 p.1"
+    },
+    {
+      "type": "REQUIRES",
+      "from": "bt_packaged_drinks",
+      "to": "ndpc_registration",
+      "source": "S8 p.1, 1(1)",
+      "when": "collects_personal_data",
+      "condition": "keeps customer records and processes personal data of more than 200 people in six months"
+    },
+    {
+      "type": "ISSUED_BY",
+      "from": "cac_business_name",
+      "to": "reg_cac",
+      "source": "S1"
+    },
+    {
+      "type": "APPLIES_IN",
+      "from": "cac_business_name",
+      "to": "st_lagos",
+      "source": "S1"
+    },
+    {
+      "type": "APPLIES_IN",
+      "from": "cac_business_name",
+      "to": "st_oyo",
+      "source": "S1"
+    },
+    {
+      "type": "NEEDS_DOCUMENT",
+      "from": "cac_business_name",
+      "to": "doc_cac_bn_form",
+      "source": "S1"
+    },
+    {
+      "type": "ISSUED_BY",
+      "from": "cac_company",
+      "to": "reg_cac",
+      "source": "S2"
+    },
+    {
+      "type": "APPLIES_IN",
+      "from": "cac_company",
+      "to": "st_lagos",
+      "source": "S2"
+    },
+    {
+      "type": "APPLIES_IN",
+      "from": "cac_company",
+      "to": "st_oyo",
+      "source": "S2"
+    },
+    {
+      "type": "NEEDS_DOCUMENT",
+      "from": "cac_company",
+      "to": "doc_cac_pre_registration_form",
+      "source": "S2"
+    },
+    {
+      "type": "ISSUED_BY",
+      "from": "national_tax_id",
+      "to": "reg_nrs",
+      "source": "S3"
+    },
+    {
+      "type": "ISSUED_BY",
+      "from": "national_tax_id",
+      "to": "reg_jrb",
+      "source": "S3"
+    },
+    {
+      "type": "APPLIES_IN",
+      "from": "national_tax_id",
+      "to": "st_lagos",
+      "source": "S3"
+    },
+    {
+      "type": "APPLIES_IN",
+      "from": "national_tax_id",
+      "to": "st_oyo",
+      "source": "S3"
+    },
+    {
+      "type": "DEPENDS_ON",
+      "from": "national_tax_id",
+      "to": "cac_business_name",
+      "group": "cac",
+      "source": "S10",
+      "reason": "A business's Tax ID comes from its CAC registration records, and a business retrieves it with its CAC registration number."
+    },
+    {
+      "type": "DEPENDS_ON",
+      "from": "national_tax_id",
+      "to": "cac_company",
+      "group": "cac",
+      "source": "S10",
+      "reason": "A business's Tax ID comes from its CAC registration records, and a business retrieves it with its CAC registration number."
+    },
+    {
+      "type": "NEEDS_DOCUMENT",
+      "from": "national_tax_id",
+      "to": "doc_cac_registration_number",
+      "source": "S11"
+    },
+    {
+      "type": "ISSUED_BY",
+      "from": "lirs_individual_taxpayer_id",
+      "to": "reg_lirs",
+      "source": "S9"
+    },
+    {
+      "type": "APPLIES_IN",
+      "from": "lirs_individual_taxpayer_id",
+      "to": "st_lagos",
+      "source": "S9"
+    },
+    {
+      "type": "NEEDS_DOCUMENT",
+      "from": "lirs_individual_taxpayer_id",
+      "to": "doc_bvn",
+      "source": "S9"
+    },
+    {
+      "type": "ISSUED_BY",
+      "from": "lirs_corporate_taxpayer_id",
+      "to": "reg_lirs",
+      "source": "S9"
+    },
+    {
+      "type": "APPLIES_IN",
+      "from": "lirs_corporate_taxpayer_id",
+      "to": "st_lagos",
+      "source": "S9"
+    },
+    {
+      "type": "DEPENDS_ON",
+      "from": "lirs_corporate_taxpayer_id",
+      "to": "cac_company",
+      "source": "S9",
+      "reason": "The Lagos corporate Taxpayer ID is created on the LIRS e-Tax platform with the company's CAC registration number."
+    },
+    {
+      "type": "DEPENDS_ON",
+      "from": "lirs_corporate_taxpayer_id",
+      "to": "lirs_individual_taxpayer_id",
+      "source": "S9",
+      "reason": "Creating the Lagos corporate Taxpayer ID asks for a director's Taxpayer ID."
+    },
+    {
+      "type": "NEEDS_DOCUMENT",
+      "from": "lirs_corporate_taxpayer_id",
+      "to": "doc_cac_registration_number",
+      "source": "S9"
+    },
+    {
+      "type": "NEEDS_DOCUMENT",
+      "from": "lirs_corporate_taxpayer_id",
+      "to": "doc_director_taxpayer_id",
+      "source": "S9"
+    },
+    {
+      "type": "ISSUED_BY",
+      "from": "lirs_business_premises",
+      "to": "reg_lirs",
+      "source": "S9"
+    },
+    {
+      "type": "APPLIES_IN",
+      "from": "lirs_business_premises",
+      "to": "st_lagos",
+      "source": "S9"
+    },
+    {
+      "type": "ISSUED_BY",
+      "from": "lirs_business_premises_renewal",
+      "to": "reg_lirs",
+      "source": "S9"
+    },
+    {
+      "type": "APPLIES_IN",
+      "from": "lirs_business_premises_renewal",
+      "to": "st_lagos",
+      "source": "S9"
+    },
+    {
+      "type": "DEPENDS_ON",
+      "from": "lirs_business_premises_renewal",
+      "to": "lirs_business_premises",
+      "source": "S9",
+      "reason": "Businesses in Lagos register their premises and then renew that registration every year."
+    },
+    {
+      "type": "ISSUED_BY",
+      "from": "oyo_state_tax_id",
+      "to": "reg_oyirs",
+      "source": "S15"
+    },
+    {
+      "type": "APPLIES_IN",
+      "from": "oyo_state_tax_id",
+      "to": "st_oyo",
+      "source": "S15"
+    },
+    {
+      "type": "DEPENDS_ON",
+      "from": "oyo_state_tax_id",
+      "to": "cac_business_name",
+      "group": "cac",
+      "source": "S15",
+      "reason": "The S-TIN registration form for a business asks for its RC number (the CAC registration number)."
+    },
+    {
+      "type": "DEPENDS_ON",
+      "from": "oyo_state_tax_id",
+      "to": "cac_company",
+      "group": "cac",
+      "source": "S15",
+      "reason": "The S-TIN registration form for a business asks for its RC number (the CAC registration number)."
+    },
+    {
+      "type": "NEEDS_DOCUMENT",
+      "from": "oyo_state_tax_id",
+      "to": "doc_cac_registration_number",
+      "source": "S15"
+    },
+    {
+      "type": "ISSUED_BY",
+      "from": "oyo_tax_clearance",
+      "to": "reg_oyirs",
+      "source": "S15"
+    },
+    {
+      "type": "APPLIES_IN",
+      "from": "oyo_tax_clearance",
+      "to": "st_oyo",
+      "source": "S15"
+    },
+    {
+      "type": "NEEDS_DOCUMENT",
+      "from": "oyo_tax_clearance",
+      "to": "doc_oyo_tax_receipts_3y",
+      "source": "S15"
+    },
+    {
+      "type": "ISSUED_BY",
+      "from": "oyo_business_premises",
+      "to": "reg_oyo_trade",
+      "source": "S13 p.1"
+    },
+    {
+      "type": "APPLIES_IN",
+      "from": "oyo_business_premises",
+      "to": "st_oyo",
+      "source": "S13 p.1"
+    },
+    {
+      "type": "DEPENDS_ON",
+      "from": "oyo_business_premises",
+      "to": "cac_business_name",
+      "group": "cac",
+      "source": "S12 p.4",
+      "reason": "The application to the Ministry of Trade must include the business's CAC certificate."
+    },
+    {
+      "type": "DEPENDS_ON",
+      "from": "oyo_business_premises",
+      "to": "cac_company",
+      "group": "cac",
+      "source": "S12 p.4",
+      "reason": "The application to the Ministry of Trade must include the business's CAC certificate."
+    },
+    {
+      "type": "DEPENDS_ON",
+      "from": "oyo_business_premises",
+      "to": "oyo_tax_clearance",
+      "source": "S12 p.4",
+      "reason": "The application must include the last 3 years' personal income tax clearance certificate from the Oyo State Internal Revenue Service."
+    },
+    {
+      "type": "NEEDS_DOCUMENT",
+      "from": "oyo_business_premises",
+      "to": "doc_oyo_premises_application_letter",
+      "source": "S12 p.4"
+    },
+    {
+      "type": "NEEDS_DOCUMENT",
+      "from": "oyo_business_premises",
+      "to": "doc_cac_certificate",
+      "source": "S12 p.4"
+    },
+    {
+      "type": "NEEDS_DOCUMENT",
+      "from": "oyo_business_premises",
+      "to": "doc_oyo_tax_clearance_certificate",
+      "source": "S12 p.4"
+    },
+    {
+      "type": "NEEDS_DOCUMENT",
+      "from": "oyo_business_premises",
+      "to": "doc_oyo_premises_fee_receipt",
+      "source": "S12 p.4"
+    },
+    {
+      "type": "ISSUED_BY",
+      "from": "oyo_business_premises_renewal",
+      "to": "reg_oyo_trade",
+      "source": "S12 p.1"
+    },
+    {
+      "type": "APPLIES_IN",
+      "from": "oyo_business_premises_renewal",
+      "to": "st_oyo",
+      "source": "S12 p.1"
+    },
+    {
+      "type": "DEPENDS_ON",
+      "from": "oyo_business_premises_renewal",
+      "to": "oyo_business_premises",
+      "source": "S12 p.1",
+      "reason": "Registration of a business must be renewed every year."
+    },
+    {
+      "type": "ISSUED_BY",
+      "from": "nafdac_facility_inspection",
+      "to": "reg_nafdac",
+      "source": "S4 p.3, 5.1"
+    },
+    {
+      "type": "APPLIES_IN",
+      "from": "nafdac_facility_inspection",
+      "to": "st_lagos",
+      "source": "S4 p.3, 5.1"
+    },
+    {
+      "type": "APPLIES_IN",
+      "from": "nafdac_facility_inspection",
+      "to": "st_oyo",
+      "source": "S4 p.3, 5.1"
+    },
+    {
+      "type": "DEPENDS_ON",
+      "from": "nafdac_facility_inspection",
+      "to": "national_tax_id",
+      "source": "S4 p.2",
+      "reason": "The NAFDAC portal asks you to validate your Tax ID before the application for the facility inspection can be saved."
+    },
+    {
+      "type": "DEPENDS_ON",
+      "from": "nafdac_facility_inspection",
+      "to": "cac_business_name",
+      "group": "cac",
+      "source": "S4 p.3, 4.1.1",
+      "reason": "Evidence of business incorporation or business name must go with the application for the facility inspection."
+    },
+    {
+      "type": "DEPENDS_ON",
+      "from": "nafdac_facility_inspection",
+      "to": "cac_company",
+      "group": "cac",
+      "source": "S4 p.3, 4.1.1",
+      "reason": "Evidence of business incorporation or business name must go with the application for the facility inspection."
+    },
+    {
+      "type": "NEEDS_DOCUMENT",
+      "from": "nafdac_facility_inspection",
+      "to": "doc_nafdac_application_letter",
+      "source": "S4 p.3, 4.1"
+    },
+    {
+      "type": "NEEDS_DOCUMENT",
+      "from": "nafdac_facility_inspection",
+      "to": "doc_cac_certificate",
+      "source": "S4 p.3, 4.1.1"
+    },
+    {
+      "type": "NEEDS_DOCUMENT",
+      "from": "nafdac_facility_inspection",
+      "to": "doc_trademark_evidence",
+      "source": "S4 p.3, 4.1.2"
+    },
+    {
+      "type": "NEEDS_DOCUMENT",
+      "from": "nafdac_facility_inspection",
+      "to": "doc_label_artwork",
+      "source": "S4 p.3, 4.1.3"
+    },
+    {
+      "type": "NEEDS_DOCUMENT",
+      "from": "nafdac_facility_inspection",
+      "to": "doc_organogram",
+      "source": "S4 p.3, 4.1.4"
+    },
+    {
+      "type": "NEEDS_DOCUMENT",
+      "from": "nafdac_facility_inspection",
+      "to": "doc_sops",
+      "source": "S4 p.3, 4.1.7"
+    },
+    {
+      "type": "NEEDS_DOCUMENT",
+      "from": "nafdac_facility_inspection",
+      "to": "doc_food_handler_medical",
+      "source": "S4 p.3, 4.1.9"
+    },
+    {
+      "type": "NEEDS_DOCUMENT",
+      "from": "nafdac_facility_inspection",
+      "to": "doc_raw_materials_list",
+      "source": "S4 p.3, 4.1.10"
+    },
+    {
+      "type": "NEEDS_DOCUMENT",
+      "from": "nafdac_facility_inspection",
+      "to": "doc_certificates_of_analysis",
+      "source": "S4 p.3, 4.1.11"
+    },
+    {
+      "type": "NEEDS_DOCUMENT",
+      "from": "nafdac_facility_inspection",
+      "to": "doc_equipment_list",
+      "source": "S4 p.3, 4.1.13"
+    },
+    {
+      "type": "NEEDS_DOCUMENT",
+      "from": "nafdac_facility_inspection",
+      "to": "doc_fumigation_certificate",
+      "source": "S4 p.3, 4.1.15"
+    },
+    {
+      "type": "ISSUED_BY",
+      "from": "nafdac_product_registration",
+      "to": "reg_nafdac",
+      "source": "S4 p.2, 1.4"
+    },
+    {
+      "type": "APPLIES_IN",
+      "from": "nafdac_product_registration",
+      "to": "st_lagos",
+      "source": "S4 p.2, 1.4"
+    },
+    {
+      "type": "APPLIES_IN",
+      "from": "nafdac_product_registration",
+      "to": "st_oyo",
+      "source": "S4 p.2, 1.4"
+    },
+    {
+      "type": "DEPENDS_ON",
+      "from": "nafdac_product_registration",
+      "to": "nafdac_facility_inspection",
+      "source": "S4 p.3, 5.1",
+      "reason": "Samples are taken for laboratory analysis only if the facility inspection is satisfactory; the report then goes to NAFDAC's Registration and Regulatory Affairs Directorate."
+    },
+    {
+      "type": "DEPENDS_ON",
+      "from": "nafdac_product_registration",
+      "to": "cac_business_name",
+      "group": "cac",
+      "source": "S5 p.1",
+      "reason": "On the micro / kitchen scale route, evidence of CAC registration goes with the registration form."
+    },
+    {
+      "type": "DEPENDS_ON",
+      "from": "nafdac_product_registration",
+      "to": "cac_company",
+      "group": "cac",
+      "source": "S5 p.1",
+      "reason": "On the micro / kitchen scale route, evidence of CAC registration goes with the registration form."
+    },
+    {
+      "type": "NEEDS_DOCUMENT",
+      "from": "nafdac_product_registration",
+      "to": "doc_vetting_sample_and_labels",
+      "source": "S5 p.1"
+    },
+    {
+      "type": "NEEDS_DOCUMENT",
+      "from": "nafdac_product_registration",
+      "to": "doc_nafdac_payment_receipt",
+      "source": "S5 p.1"
+    },
+    {
+      "type": "NEEDS_DOCUMENT",
+      "from": "nafdac_product_registration",
+      "to": "doc_nafdac_registration_form",
+      "source": "S5 p.1"
+    },
+    {
+      "type": "NEEDS_DOCUMENT",
+      "from": "nafdac_product_registration",
+      "to": "doc_site_use_agreement",
+      "source": "S5 p.1"
+    },
+    {
+      "type": "NEEDS_DOCUMENT",
+      "from": "nafdac_product_registration",
+      "to": "doc_cac_certificate",
+      "source": "S5 p.1"
+    },
+    {
+      "type": "NEEDS_DOCUMENT",
+      "from": "nafdac_product_registration",
+      "to": "doc_food_handler_medical",
+      "source": "S5 p.1"
+    },
+    {
+      "type": "NEEDS_DOCUMENT",
+      "from": "nafdac_product_registration",
+      "to": "doc_fumigation_certificate",
+      "source": "S5 p.1"
+    },
+    {
+      "type": "ISSUED_BY",
+      "from": "ndpc_registration",
+      "to": "reg_ndpc",
+      "source": "S8 p.1, 1(1)"
+    },
+    {
+      "type": "APPLIES_IN",
+      "from": "ndpc_registration",
+      "to": "st_lagos",
+      "source": "S8 p.1, 1(1)"
+    },
+    {
+      "type": "APPLIES_IN",
+      "from": "ndpc_registration",
+      "to": "st_oyo",
+      "source": "S8 p.1, 1(1)"
+    }
+  ]
+}

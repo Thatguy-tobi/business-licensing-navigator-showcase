@@ -1,0 +1,122 @@
+/* Architecture page: tabs, the zoomable diagrams, the flow player, the solution columns and the
+   decisions table. Every colour comes from the app's tokens in styles.css, so both themes work. */
+
+.arch { padding-top: 40px; padding-bottom: 72px; }
+.arch h2 { font-size: 20px; letter-spacing: -0.02em; }
+.arch-body { display: grid; gap: 16px; margin-top: 16px; }
+/* a grid item is as wide as its widest content unless told otherwise: without this, the diagram's
+   760px minimum on phones widened the whole page instead of scrolling inside its own box */
+.arch-body > * { min-width: 0; }
+.arch-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.arch-tabs button { padding: 9px 16px; border-radius: 999px; font-size: 14px; color: var(--ink-2);
+                    background: var(--surface); box-shadow: 0 0 0 1px var(--hair); transition: box-shadow 200ms var(--ease); }
+.arch-tabs button:hover { color: var(--ink); }
+.arch-tabs button.on { background: var(--ink); color: var(--bg); box-shadow: none; }
+.arch-tabs.small button { padding: 6px 13px; font-size: 13px; }
+.arch-tabs.small button.on { background: var(--accent-soft); color: var(--accent-ink);
+                             box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 35%, transparent); }
+.arch-tabs button:focus-visible, .step-chips button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.diagram-head { padding: 4px 6px 12px; }
+.diagram-head p, .diagram-foot, .flow-summary, .decisions-head p { color: var(--ink-2); margin: 4px 0 0; max-width: 80ch; }
+.diagram-foot { font-size: 13px; color: var(--ink-3); padding: 10px 6px 2px; border-top: 1px solid var(--hair); margin-top: 10px; }
+
+/* zoom */
+.zoom-tools { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 0 6px 10px; }
+.zoom-hint { font-size: 12.5px; color: var(--ink-3); }
+.zoom-buttons { display: flex; gap: 6px; }
+.zoom-buttons .btn, .player .btn { padding: 6px 14px; }
+.zoom-box { overflow: hidden; border-radius: 16px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--hair); }
+.zoom-box.zoomed { cursor: grab; touch-action: none; }
+.zoom-box.zoomed:active { cursor: grabbing; }
+.zoom-content { transform-origin: 0 0; padding: 14px; }
+
+/* SVG paint */
+.arch-svg { display: block; width: 100%; height: auto; font-family: "Geist", system-ui, sans-serif; user-select: none; }
+.arch-icon { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+.arch-icon-fill { fill: var(--surface); stroke: var(--ink); stroke-width: 1.6; }
+.arch-dot { fill: var(--accent); }
+.arch-built { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.6; }
+.arch-group { fill: none; stroke: var(--ink-3); stroke-width: 1.2; stroke-dasharray: 5 5; }
+.arch-lane { fill: var(--shell); stroke: var(--hair); }
+.arch-title { fill: var(--ink); font-size: 21px; font-weight: 680; }
+.arch-name { fill: var(--ink); font-size: 15px; font-weight: 600; }
+.arch-name.small { font-size: 13.5px; }
+.arch-sub { fill: var(--ink-3); font-size: 12.5px; }
+.arch-sub.small { font-size: 11.5px; }
+.arch-text { fill: var(--ink); font-size: 12.5px; }
+.arch-label { fill: var(--ink-3); font-size: 11.5px; }
+.arch-lane-title { fill: var(--ink); font-size: 13px; font-weight: 640; letter-spacing: 0.02em; }
+.arch-eyebrow { fill: var(--accent-ink); font-family: "Geist Mono", ui-monospace, monospace; font-size: 11px; letter-spacing: 0.14em; }
+.arch-wire { fill: none; stroke: var(--ink-3); stroke-width: 1.4; transition: stroke 250ms var(--ease); }
+.arch-wire.dashed { stroke-dasharray: 5 5; }
+.arch-wire.on { stroke: var(--accent); stroke-width: 2.6; stroke-dasharray: 7 5; animation: arch-flow 0.9s linear infinite; }
+.arch-halo { fill: none; stroke: var(--surface-2); stroke-width: 6; }
+.arch-head { fill: var(--ink-3); }
+.arch-head.on { fill: var(--accent); }
+@keyframes arch-flow { to { stroke-dashoffset: -24; } }
+
+.arch-box { fill: var(--surface); stroke: var(--hair); stroke-width: 1.2; transition: fill 250ms var(--ease), stroke 250ms var(--ease); }
+.arch-box.external { stroke: var(--ink-3); stroke-dasharray: 5 4; }
+.arch-box.build { fill: var(--surface-2); stroke: var(--ink-3); stroke-dasharray: 5 4; }
+.arch-node.on .arch-box { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; stroke-dasharray: none; }
+.detail .faded { opacity: 0.3; transition: opacity 250ms var(--ease); }
+
+/* the step player */
+.trace-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.player { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.player .seg { margin-left: 4px; }
+.trace-text { margin: 0; padding: 12px 16px; border-radius: 16px; background: var(--surface); box-shadow: 0 0 0 1px var(--hair);
+              color: var(--ink-2); min-height: 48px; }
+.trace-text b { color: var(--ink); font-weight: 600; }
+.flow-pick { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-3); }
+.flow-pick select { font: inherit; font-size: 14px; color: var(--ink); padding: 7px 12px; border-radius: 999px; border: 0;
+                    background: var(--surface); box-shadow: 0 0 0 1px var(--hair); }
+.flow-pick select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.flow-summary { margin: 0; }
+.step-chips { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; }
+.step-chips button { width: 30px; height: 30px; border-radius: 999px; font-size: 13px; font-variant-numeric: tabular-nums;
+                     color: var(--ink-2); background: var(--surface); box-shadow: 0 0 0 1px var(--hair); }
+.step-chips button.done { color: var(--accent-ink); background: var(--accent-soft); box-shadow: none; }
+.step-chips button.on { color: var(--accent-on); background: var(--accent); box-shadow: none; }
+
+/* solution architecture */
+.solution { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.solution-col { display: grid; align-content: start; gap: 10px; padding: 14px; border-radius: 20px; background: var(--shell);
+                box-shadow: 0 0 0 1px var(--hair); }
+.solution-col.dashed { background: none; box-shadow: none; border: 1.2px dashed color-mix(in srgb, var(--ink-3) 60%, transparent); }
+.solution-col .eyebrow { justify-self: start; }
+.solution-card { display: grid; gap: 4px; padding: 12px 14px; border-radius: 14px; background: var(--surface);
+                 box-shadow: 0 0 0 1px var(--hair); font-size: 13.5px; }
+.solution-card b { font-weight: 600; color: var(--ink); }
+.solution-card span { color: var(--ink-2); }
+.unconfirmed { justify-self: start; font-style: normal; font-size: 10.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+               color: var(--ink-2); padding: 2px 8px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--ink-3); }
+.arch .safety-title { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+.safety-title svg { color: var(--accent); }
+.safety { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+.safety div { display: grid; gap: 4px; font-size: 13.5px; }
+.safety b { font-weight: 600; }
+.safety span { color: var(--ink-2); }
+
+/* decisions */
+.decisions-head { padding: 20px 22px 12px; }
+.decisions-scroll { overflow-x: auto; }
+.decisions { width: 100%; min-width: 720px; border-collapse: collapse; font-size: 13.5px; }
+.decisions th { text-align: left; font-size: 11.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3);
+                padding: 10px 14px; border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); background: var(--surface-2); }
+.decisions td { padding: 10px 14px; border-bottom: 1px solid var(--hair); vertical-align: top; color: var(--ink-2); }
+.decisions td:first-child { color: var(--ink); width: 56px; }
+.decisions td:nth-child(2) { color: var(--ink); }
+.decisions tr:last-child td { border-bottom: 0; }
+
+@media (max-width: 1100px) { .solution { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  .solution { grid-template-columns: minmax(0, 1fr); }
+  .zoom-box { overflow-x: auto; }
+  .zoom-content { min-width: 760px; }
+  .zoom-box.zoomed { overflow: hidden; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .arch-wire.on { animation: none; stroke-dasharray: none; }
+}
